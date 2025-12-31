@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>给梦梦的新年祝福</title>
+    <meta name="description" content="祝梦梦在新的一年平安喜乐，万事胜意">
+    <!-- 微信分享相关 -->
+    <meta property="og:title" content="给梦梦的新年祝福">
+    <meta property="og:description" content="祝梦梦在新的一年平安喜乐，万事胜意">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80">
+    <meta property="og:type" content="website">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #0b0521 0%, #23194a 100%);
+            color: #fff;
+            position: relative;
+        }
+        /* 统一特效容器 */
+        #effects-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        /* 雪花样式 */
+        .snowflake {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.8;
+            filter: blur(0.5px);
+            z-index: 1;
+        }
+        /* 玫瑰花瓣样式 */
+        .petal {
+            position: absolute;
+            pointer-events: none;
+            user-select: none;
+            z-index: 2; /* 花瓣在雪花之上 */
+            opacity: 0;
+            animation-timing-function: linear, ease-in-out;
+        }
+        .petal svg {
+            filter: drop-shadow(0 2px 3px rgba(255, 20, 147, 0.3));
+        }
+        /* 主容器：针对手机优化内边距和宽度 */
+        .container {
+            position: relative;
+            z-index: 3;
+            width: 92%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+        /* 信封样式：缩小内边距，适应小屏幕 */
+        .envelope {
+            background: rgba(255, 255, 255, 0.09);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px 20px;
+            width: 100%;
+            box-shadow: 
+                0 12px 30px rgba(0, 0, 0, 0.35),
+                0 0 50px rgba(255, 105, 180, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 182, 193, 0.18);
+            animation: envelopeAppear 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff69b4, #ff1493, #ff69b4);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite linear;
+        }
+        /* 标题：缩小字体，减少间距 */
+        .header {
+            margin-bottom: 25px;
+            animation: fadeInDown 0.7s ease-out 0.3s both;
+        }
+        .header h1 {
+            font-size: clamp(1.8rem, 6vw, 2.5rem); /* 响应式字体 */
+            margin-bottom: 8px;
+            background: linear-gradient(45deg, #ffb6c1, #ff69b4, #ff1493);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 3px 10px rgba(255, 20, 147, 0.25);
+        }
+        .header h2 {
+            font-size: clamp(1rem, 4vw, 1.2rem);
+            color: #ffd1dc;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+        /* 祝福文字：缩小字体，并去掉行间距（line-height改为1.4） */
+        .message {
+            font-size: clamp(1.05rem, 4vw, 1.2rem);
+            line-height: 1.4; /* 已修改：行间距调整为紧凑的1.4 */
+            padding: 15px 0;
+        }
+        .message p {
+            margin-bottom: 12px; /* 微调段落间距以匹配紧凑行高 */
+            animation: fadeInUp 0.7s ease-out forwards;
+            opacity: 0;
+        }
+        .message p:nth-child(1) { animation-delay: 0.4s; }
+        .message p:nth-child(2) { animation-delay: 0.6s; }
+        .message p:nth-child(3) { animation-delay: 0.8s; }
+        .message p:nth-child(4) { animation-delay: 1.0s; }
+        .message p:nth-child(5) { animation-delay: 1.2s; }
+        .message p:nth-child(6) { animation-delay: 1.4s; }
+        .message p:nth-child(7) { animation-delay: 1.6s; }
+        .message p:nth-child(8) { animation-delay: 1.8s; }
+        .message p:nth-child(9) { animation-delay: 2.0s; }
+        .name {
+            color: #ff69b4;
+            font-weight: 700;
+            font-size: 1.2em;
+            display: inline-block;
+            text-shadow: 0 0 8px rgba(255, 105, 180, 0.4);
+        }
+        .highlight {
+            color: #ffd700;
+            font-weight: 600;
+            text-shadow: 0 0 6px rgba(255, 215, 0, 0.3);
+        }
+        /* 页脚 - 年份已更新为2026 */
+        .footer {
+            margin-top: 30px;
+            color: #b8a9d6;
+            font-size: 0.8rem;
+            padding: 12px;
+            opacity: 0.8;
+            animation: fadeIn 1.5s ease-out 2.2s both;
+            line-height: 1.4;
+        }
+        /* 动画定义 */
+        @keyframes envelopeAppear {
+            from { opacity: 0; transform: translateY(25px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        /* 雪花下落动画 */
+        @keyframes snow-fall {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.9; }
+            90% { opacity: 0.7; }
+            100% {
+                transform: translateY(100vh) translateX(var(--sway)) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        /* 花瓣飘落动画 */
+        @keyframes petal-fall {
+            0% {
+                transform: translateY(-50px) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.6; }
+            100% {
+                transform: translateY(100vh) translateX(var(--h-move)) rotate(var(--rotation));
+                opacity: 0;
+            }
+        }
+        @keyframes petal-sway {
+            0%, 100% { transform: translateX(0) rotate(var(--sway-rotate)); }
+            50% { transform: translateX(var(--sway-x)) rotate(calc(var(--sway-rotate) + 8deg)); }
+        }
+    </style>
+</head>
+<body>
+    <!-- 统一特效容器 -->
+    <div id="effects-container"></div>
+    
+    <!-- 主内容 -->
+    <div class="container">
+        <div class="envelope">
+            <div class="header">
+                <h1>🌹 新年快乐 🌹</h1>
+                <h2>给梦梦的专属祝福</h2>
+            </div>
+            <div class="message">
+                <p>亲爱的<span class="name">梦梦</span>：</p>
+                <p>在新的一年里，愿你</p>
+                <p><span class="highlight">平安喜乐</span>，岁月温柔以待；</p>
+                <p><span class="highlight">万事胜意</span>，所愿皆可实现。</p>
+                <p>愿你的每一天都充满阳光与欢笑，</p>
+                <p>每一步都走得坚定而美好。</p>
+                <p style="margin-top: 20px; font-size: 1.3rem;">✨ 新年快乐 ✨</p>
+            </div>
+        </div>
+        <!-- 年份已更新为2026 -->
+        <div class="footer">
+            <p>雪花与玫瑰共舞，祝福随新年而至</p>
+            <p style="margin-top: 5px; font-size: 0.75rem;">2026 · 愿美好常伴你左右</p>
+        </div>
+    </div>
+
+    <script>
+        // 创建雪花特效
+        function createSnowflakes() {
+            const container = document.getElementById('effects-container');
+            const snowCount = 55; // 雪花数量，适合移动端性能
+            
+            for (let i = 0; i < snowCount; i++) {
+                const snow = document.createElement('div');
+                snow.className = 'snowflake';
+                
+                // 随机大小 (2px 到 6px，更细腻)
+                const size = Math.random() * 4 + 2;
+                snow.style.width = `${size}px`;
+                snow.style.height = `${size}px`;
+                
+                // 随机起始位置
+                snow.style.left = `${Math.random() * 100}vw`;
+                snow.style.top = `-10px`;
+                
+                // 随机动画参数
+                const duration = Math.random() * 8 + 10; // 10-18秒
+                const delay = Math.random() * 5;
+                const sway = (Math.random() - 0.5) * 60; // 水平摇摆幅度
+                const opacity = Math.random() * 0.3 + 0.6;
+                
+                snow.style.opacity = opacity;
+                snow.style.setProperty('--sway', `${sway}px`);
+                snow.style.animation = `snow-fall ${duration}s linear ${delay}s infinite`;
+                
+                container.appendChild(snow);
+            }
+        }
+        
+        // 创建玫瑰花特效
+        function createRosePetals() {
+            const container = document.getElementById('effects-container');
+            const petalCount = 40; // 花瓣数量，适量减少保证性能
+            
+            const petalSVGs = [
+                'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',
+                'M12 3c-3.87 0-7 3.13-7 7 0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z'
+            ];
+            
+            const colors = ['#ff69b4', '#ff1493', '#ff85a2', '#ffb6c1'];
+            
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                
+                const size = Math.random() * 14 + 12; // 12-26px
+                const svgIndex = Math.floor(Math.random() * petalSVGs.length);
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                petal.innerHTML = `
+                    <svg width="${size}" height="${size}" viewBox="0 0 24 24">
+                        <path d="${petalSVGs[svgIndex]}" fill="${color}" fill-opacity="${Math.random() * 0.4 + 0.5}"/>
+                    </svg>
+                `;
+                
+                petal.style.left = `${Math.random() * 100}vw`;
+                petal.style.top = `-${Math.random() * 30 + 20}px`;
+                
+                const duration = Math.random() * 10 + 14; // 14-24秒
+                const delay = Math.random() * 5;
+                const rotation = Math.random() * 720 + 360;
+                const hMove = (Math.random() - 0.5) * 80;
+                const swayX = (Math.random() - 0.5) * 30;
+                const swayRotate = (Math.random() - 0.5) * 25;
+                
+                petal.style.setProperty('--h-move', `${hMove}px`);
+                petal.style.setProperty('--rotation', `${rotation}deg`);
+                petal.style.setProperty('--sway-x', `${swayX}px`);
+                petal.style.setProperty('--sway-rotate', `${swayRotate}deg`);
+                
+                petal.style.animation = 
+                    `petal-fall ${duration}s linear ${delay}s infinite, 
+                     petal-sway ${duration/3}s ease-in-out ${delay}s infinite`;
+                
+                container.appendChild(petal);
+            }
+        }
+        
+        // 页面加载完成后初始化所有特效
+        document.addEventListener('DOMContentLoaded', () => {
+            createSnowflakes();
+            createRosePetals();
+            
+            // 可选：添加轻微的触摸反馈
+            const envelope = document.querySelector('.envelope');
+            if (envelope) {
+                envelope.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.995)';
+                });
+                envelope.addEventListener('touchend', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
